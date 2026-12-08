@@ -11,9 +11,17 @@ username always produces the same team.
 
 ```bash
 npm install
-cp .env.example .env.local   # add a GitHub token
 npm run dev
 ```
+
+Before starting the app, copy `.env.example` to `.env.local` and set
+`GITHUB_TOKEN` to a GitHub token:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+On macOS or Linux, use `cp .env.example .env.local` instead.
 
 The GitHub GraphQL API refuses anonymous requests, so a token is required. A
 classic PAT with **no scopes at all** is enough — it only ever reads public data.
